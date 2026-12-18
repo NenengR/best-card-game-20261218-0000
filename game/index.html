@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder Court: Ashen Duels</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="backdrop" aria-hidden="true">
+    <div class="arch arch-left"></div>
+    <div class="arch arch-right"></div>
+    <div class="moon"></div>
+    <div class="ember-field" id="emberField"></div>
+  </div>
+
+  <section id="titleScreen" class="screen">
+    <p class="kicker">A duel of open hands</p>
+    <h1>CINDER<br>COURT</h1>
+    <p class="subtitle">Ashen Duels</p>
+    <div class="title-cards" id="titleCards"></div>
+    <p class="rules">Your rival's hand lies face up. Spend energy, chain two cards of one suit for
+      <strong>Resonance</strong>, and bring the Ashen Magistrate from 24 life to zero before the court claims you.</p>
+    <button id="startButton" class="big-button" type="button">Enter the Court</button>
+    <p class="hint">Mouse: click a card &nbsp;·&nbsp; Keys 1-6: play card &nbsp;·&nbsp; Space: end turn &nbsp;·&nbsp; M: sound</p>
+  </section>
+
+  <section id="battleScreen" class="screen hidden">
+    <header id="rivalBar" class="duelist-bar">
+      <div class="portrait portrait-rival" aria-hidden="true">M</div>
+      <div class="duelist-meta">
+        <span class="duelist-name">The Ashen Magistrate</span>
+        <span class="life-line"><span class="heart">&#10084;</span> <b id="rivalLife">24</b> life
+          <span id="rivalShield" class="shield-chip hidden">&#128737; 0</span></span>
+      </div>
+      <div class="bar-track"><div id="rivalLifeFill" class="bar-fill rival-fill"></div></div>
+      <div class="deck-count" id="rivalDeck">Deck 19</div>
+    </header>
+
+    <div id="rivalHand" class="hand rival-hand" aria-label="Opponent hand, face up"></div>
+
+    <div id="tableMiddle">
+      <div id="playedSlot" class="played-slot"><span>played cards land here</span></div>
+      <div id="turnBanner">Your turn</div>
+      <div id="scoreBox">
+        <div><span>Round</span><b id="roundNumber">1</b></div>
+        <div><span>Court favour</span><b id="favourScore">0</b></div>
+        <div><span>Resonance</span><b id="resonanceState">none</b></div>
+      </div>
+    </div>
+
+    <div id="playerHand" class="hand player-hand" aria-label="Your hand"></div>
+
+    <footer id="playerBar" class="duelist-bar">
+      <div class="portrait portrait-player" aria-hidden="true">Y</div>
+      <div class="duelist-meta">
+        <span class="duelist-name">You, the Ember Advocate</span>
+        <span class="life-line"><span class="heart">&#10084;</span> <b id="playerLife">24</b> life
+          <span id="playerShield" class="shield-chip hidden">&#128737; 0</span></span>
+      </div>
+      <div class="bar-track"><div id="playerLifeFill" class="bar-fill player-fill"></div></div>
+      <div id="energyPips" aria-label="Energy"></div>
+      <button id="endTurnButton" class="big-button small" type="button">End Turn</button>
+    </footer>
+    <p id="battleHint" class="hint">Click a glowing card, or press 1-6. Two cards of one suit in a turn trigger Resonance.</p>
+  </section>
+
+  <section id="endScreen" class="screen hidden">
+    <p class="kicker" id="endKicker">The court has spoken</p>
+    <h1 id="endTitle">VICTORY</h1>
+    <p class="subtitle" id="endSubtitle">The Magistrate bows to your flame.</p>
+    <div id="endStats"></div>
+    <button id="againButton" class="big-button" type="button">Duel Again</button>
+    <p class="hint">Press R to duel again</p>
+  </section>
+
+  <div id="floatLayer" aria-hidden="true"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
